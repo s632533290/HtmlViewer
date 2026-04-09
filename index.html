@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTMLViewer - 技术支持</title>
+  <meta name="description" content="HTMLViewer iOS App - 技术支持与常见问题" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f5f0;
+      --surface: #ffffff;
+      --surface-2: #f9f9f7;
+      --border: rgba(0,0,0,0.08);
+      --text: #1a1a18;
+      --text-muted: #6b6b68;
+      --text-faint: #b0b0ac;
+      --accent: #0a7f87;
+      --accent-hover: #075f66;
+      --accent-hi: #e0f0f1;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131312;
+        --surface: #1c1c1a;
+        --surface-2: #222220;
+        --border: rgba(255,255,255,0.08);
+        --text: #e5e5e2;
+        --text-muted: #8a8a87;
+        --text-faint: #555553;
+        --accent: #3db3bb;
+        --accent-hover: #5dc5cc;
+        --accent-hi: #1a3638;
+        --shadow: 0 2px 16px rgba(0,0,0,0.35);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header { padding: 56px 0 40px; text-align: center; }
+    .icon-wrap {
+      width: 88px; height: 88px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #0e8d96, #055f66);
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 24px rgba(10,127,135,0.30);
+    }
+    .icon-wrap svg { width: 46px; height: 46px; stroke: rgba(255,255,255,0.95); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    header h1 { font-size: clamp(26px, 5vw, 34px); font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+    header p { color: var(--text-muted); font-size: 15px; max-width: 420px; margin: 0 auto; }
+
+    /* Section */
+    .section { margin-bottom: 32px; }
+    .section-title {
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-faint);
+      margin-bottom: 12px; padding-left: 4px;
+    }
+
+    /* Card */
+    .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; }
+    .card-row { display: flex; align-items: flex-start; padding: 18px 20px; gap: 16px; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    .card-row:last-child { border-bottom: none; }
+    a.card-row { text-decoration: none; color: inherit; cursor: pointer; }
+    a.card-row:hover { background: var(--surface-2); }
+    .row-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-hi); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .row-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .row-body { flex: 1; min-width: 0; }
+    .row-label { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .row-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .row-arrow { color: var(--text-faint); font-size: 20px; align-self: center; flex-shrink: 0; }
+
+    /* FAQ */
+    details { border-bottom: 1px solid var(--border); }
+    details:last-child { border-bottom: none; }
+    summary { padding: 18px 20px; cursor: pointer; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 22px; font-weight: 300; color: var(--accent); flex-shrink: 0; transition: transform 0.2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    .faq-body { padding: 0 20px 18px; color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+    .faq-body code { background: var(--accent-hi); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, 'SF Mono', monospace; font-size: 13px; }
+    .faq-body p + p { margin-top: 8px; }
+    .faq-body ul { padding-left: 18px; margin-top: 6px; }
+    .faq-body li { margin-bottom: 4px; }
+
+    /* Email CTA */
+    .email-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      font-weight: 600; font-size: 15px;
+      padding: 14px 24px; border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(10,127,135,0.35);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .email-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .email-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Version badge */
+    .version-list { display: flex; flex-direction: column; gap: 0; }
+    .v-item { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .v-item:last-child { border-bottom: none; }
+    .v-label { font-size: 14px; color: var(--text-muted); }
+    .v-val { font-size: 14px; font-weight: 600; }
+    .badge { background: var(--accent-hi); color: var(--accent); border-radius: 6px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+
+    /* Footer */
+    footer { text-align: center; padding: 36px 0 52px; color: var(--text-faint); font-size: 13px; }
+    footer a { color: var(--text-faint); }
+
+    @media (max-width: 480px) {
+      header { padding: 36px 0 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24">
+        <polyline points="16 18 22 12 16 6"/>
+        <polyline points="8 6 2 12 8 18"/>
+      </svg>
+    </div>
+    <h1>HTMLViewer</h1>
+    <p>iOS 本地 HTML 文件查看器 &nbsp;·&nbsp; 技术支持</p>
+  </header>
+
+  <!-- Contact -->
+  <div class="section">
+    <div class="section-title">联系与反馈</div>
+    <div class="card">
+      <a class="card-row" href="https://github.com/YOUR_USERNAME/HTMLViewer/issues/new?labels=bug&template=bug_report.md" target="_blank" rel="noopener noreferrer">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">报告 Bug</div>
+          <div class="row-desc">在 GitHub 提交问题，请附上 iOS 版本和复现步骤</div>
+        </div>
+        <span class="row-arrow">›</span>
+      </a>
+      <a class="card-row" href="https://github.com/YOUR_USERNAME/HTMLViewer/issues/new?labels=enhancement&template=feature_request.md" target="_blank" rel="noopener noreferrer">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">功能建议</div>
+          <div class="row-desc">有好想法？欢迎提交功能请求</div>
+        </div>
+        <span class="row-arrow">›</span>
+      </a>
+      <a class="card-row" href="https://github.com/YOUR_USERNAME/HTMLViewer/discussions" target="_blank" rel="noopener noreferrer">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">社区讨论</div>
+          <div class="row-desc">与其他用户交流使用心得</div>
+        </div>
+        <span class="row-arrow">›</span>
+      </a>
+      <div class="card-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">邮件联系</div>
+          <div class="row-desc">
+            <a href="mailto:s632533290@gmail.com" style="color: var(--accent); text-decoration: none; font-weight: 600;">s632533290@gmail.com</a>
+            &nbsp;— 工作日 24 小时内回复
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <div class="section-title">常见问题</div>
+    <div class="card">
+
+      <details>
+        <summary>如何在"文件" App 中将 HTMLViewer 设为默认打开方式？</summary>
+        <div class="faq-body">
+          <p>在 iOS 26 及以上版本中，长按"文件" App 中的任意 <code>.html</code> 文件，选择<strong>获取信息</strong>，在弹出页面点击<strong>始终打开方式</strong>，从列表中选择 <strong>HTMLViewer</strong>，然后点击<strong>始终打开 HTML 文件</strong>即可。</p>
+          <p>设置后，所有 <code>.html</code> 和 <code>.htm</code> 文件点击后会自动用 HTMLViewer 打开。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>HTML 页面中的 CSS / JavaScript / 图片无法加载怎么办？</summary>
+        <div class="faq-body">
+          <p>请确保 CSS、JS、图片等资源文件与 HTML 文件在同一文件夹（或子文件夹）内，并使用<strong>相对路径</strong>引用（如 <code>css/style.css</code>、<code>./images/logo.png</code>）。</p>
+          <p>导入时，请选择<strong>整个项目文件夹</strong>而非单个 HTML 文件，App 会保留完整目录结构，确保相对路径正常工作。</p>
+          <p>绝对路径（如 <code>/Users/.../file.css</code>）在 iOS 沙盒中无法访问，请改为相对路径。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>如何从其他 App 将 HTML 文件发送到 HTMLViewer？</summary>
+        <div class="faq-body">
+          <p>在任意 App（邮件、备忘录、iCloud 等）中找到 <code>.html</code> 文件，点击<strong>分享</strong>按钮，在分享菜单中选择 <strong>HTMLViewer</strong> 即可。</p>
+          <p>如果分享菜单中未看到 HTMLViewer，可下拉找到<strong>更多</strong>，在 App 列表中找到并开启 HTMLViewer。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>页面内的 JavaScript 不执行？</summary>
+        <div class="faq-body">
+          <p>请检查设置中<strong>启用 JavaScript</strong>是否已开启（默认为开启状态）。</p>
+          <p>进入 App → 右下角设置图标 → 渲染设置 → 打开<strong>启用 JavaScript</strong>开关，然后返回渲染页面点击刷新按钮即可。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>文件列表中的文件如何删除？</summary>
+        <div class="faq-body">
+          <p>在文件列表页，左滑任意文件卡片，点击红色<strong>删除</strong>按钮。文件将从 App 内移除，不会影响"文件" App 中的原始文件。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>App 支持哪些 iOS 版本？</summary>
+        <div class="faq-body">
+          <p>HTMLViewer 最低支持 <strong>iOS 26.0</strong>，支持 iPhone。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>App 会收集我的数据或联网吗？</summary>
+        <div class="faq-body">
+          <p>HTMLViewer <strong>不收集任何用户数据</strong>，也不进行任何服务器通信。</p>
+          <p>App 仅在以下情况访问网络：你查看的 HTML 页面本身包含外部资源链接（如 CDN 字体、图片等）。你可以在设置中关闭<strong>允许加载外部网络资源</strong>来完全断网运行。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>如何导入包含 CSS/JS 的完整 HTML 项目文件夹？</summary>
+        <div class="faq-body">
+          <ul>
+            <li>首页点击右上角<strong>导入</strong>按钮</li>
+            <li>在文件选择器中，导航到项目文件夹，长按文件夹图标</li>
+            <li>选择<strong>打开</strong>（或直接点击文件夹）</li>
+            <li>App 会将整个文件夹（含子目录）复制到 App 内部，保留所有路径结构</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- App Info -->
+  <div class="section">
+    <div class="section-title">版本信息</div>
+    <div class="card version-list">
+      <div class="v-item">
+        <span class="v-label">当前版本</span>
+        <span class="v-val"><span class="badge">1.0</span></span>
+      </div>
+      <div class="v-item">
+        <span class="v-label">最低 iOS 要求</span>
+        <span class="v-val">iOS 26.0</span>
+      </div>
+      <div class="v-item">
+        <span class="v-label">支持设备</span>
+        <span class="v-val">iPhone </span>
+      </div>
+      <div class="v-item">
+        <span class="v-label">开发者</span>
+        <span class="v-val">楚游尘</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy -->
+  <div class="section">
+    <div class="section-title">隐私政策</div>
+    <div class="card">
+      <div class="card-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="row-body">
+          <div class="row-label">数据隐私声明</div>
+          <div class="row-desc">HTMLViewer 不收集、不存储、不传输任何个人信息。所有文件均保存在 iOS 设备本地沙盒中，完全离线运行。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 楚游尘 &nbsp;·&nbsp; <a href="https://github.com/YOUR_USERNAME/HTMLViewer" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</footer>
+
+</body>
+</html>
